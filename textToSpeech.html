@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text-To-Speech</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #4b79a1, #283e51);
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      h1 {
+        color: #ffffff;
+        margin-bottom: 20px;
+        font-size: 32px;
+        letter-spacing: 2px;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      textarea {
+        width: 350px;
+        height: 150px;
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        outline: none;
+        resize: none;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      textarea::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      button {
+        margin-top: 18px;
+        padding: 12px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #ffdd57;
+        color: #283e51;
+        transition: 0.2s ease;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      button:hover {
+        background: #ffe88b;
+        transform: scale(1.05);
+      }
+
+      button:active {
+        transform: scale(0.95);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>TEXT-TO-SPEECH</h1>
+    <textarea id="text"></textarea>
+    <button id="spkrBtn">click to hear</button>
+
+    <script>
+      const spkrBtn = document.getElementById("spkrBtn");
+      const textarea = document.getElementById("text");
+      const speech = new SpeechSynthesisUtterance();
+      spkrBtn.addEventListener("click", () => {
+        speech.text = textarea.value;
+        window.speechSynthesis.speak(speech);
+      });
+    </script>
+  </body>
+</html>
